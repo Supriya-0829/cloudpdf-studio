@@ -75,7 +75,7 @@ cloud pdf/
 ## Quick Start
 
 ```bash
-cd "cloud pdf"
+cd cloudpdf-studio
 pip install -r requirements.txt
 python3 run.py
 ```
@@ -96,6 +96,6 @@ Open in your browser:
 ## Run Automated Tests
 
 ```bash
-cd "cloud pdf"
+cd cloudpdf-studio
 pytest -v
 ```
