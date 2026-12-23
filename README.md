@@ -85,6 +85,14 @@ Open in your browser:
 - **Login Page:** http://127.0.0.1:5050/login
 - **Dashboard Console:** http://127.0.0.1:5050/app
 
+## Run the Streamlit PDF Studio
+
+The hosted Streamlit interface lets you customize any built-in template and download a generated PDF:
+
+```bash
+streamlit run streamlit_app.py
+```
+
 ### Demo Accounts
 | Role | Email | Password |
 | :--- | :--- | :--- |
