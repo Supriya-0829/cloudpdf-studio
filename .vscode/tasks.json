@@ -1,0 +1,22 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start Cloud PDF Server",
+      "type": "shell",
+      "command": "python3 run.py",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Cloud PDF Tests",
+      "type": "shell",
+      "command": "pytest -v",
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}

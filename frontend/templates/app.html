@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ app_name }} — Dashboard Console</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/">
+        <span class="brand-mark">CP</span>
+        <span>{{ app_name }}</span>
+      </a>
+
+      <div class="nav-section-label">Dashboards</div>
+      <button class="nav-item active" data-view="overview">
+        <span class="nav-icon">⊞</span> Overview
+      </button>
+      <button class="nav-item" data-view="templates">
+        <span class="nav-icon">✦</span> Template Studio
+      </button>
+      <button class="nav-item" data-view="jobs">
+        <span class="nav-icon">⟳</span> Job Queue
+      </button>
+      <button class="nav-item" data-view="storage">
+        <span class="nav-icon">⛁</span> Cloud Storage
+      </button>
+      <button class="nav-item" data-view="analytics">
+        <span class="nav-icon">▤</span> Analytics
+      </button>
+
+      <div class="nav-section-label" id="adminNavLabel" style="display:none;">Administration</div>
+      <button class="nav-item" data-view="admin" id="adminNavBtn" style="display:none;">
+        <span class="nav-icon">🛡</span> Admin &amp; Cloud Ops
+      </button>
+
+      <div class="nav-section-label">Developer</div>
+      <button class="nav-item" data-view="settings">
+        <span class="nav-icon">⚙</span> API Keys &amp; Profile
+      </button>
+
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="user-avatar" id="userAvatar">U</div>
+          <div class="user-meta">
+            <strong id="sidebarUserName">Loading...</strong>
+            <span id="sidebarUserPlan">—</span>
+          </div>
+        </div>
+        <button class="nav-item" id="logoutBtn" style="color:#fca5a5;">
+          <span class="nav-icon">↪</span> Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1 id="pageTitle">Overview Dashboard</h1>
+          <p id="pageSubtitle">Summary of your cloud PDF generation activity</p>
+        </div>
+        <div class="topbar-actions" id="topbarActions">
+          <button class="btn btn-secondary btn-sm" id="globalRefreshBtn">↻ Refresh</button>
+          <button class="btn btn-primary btn-sm" id="quickNewBtn">+ New PDF</button>
+        </div>
+      </header>
+
+      <main class="content-wrap" id="viewRoot">
+        <div class="empty-state">Loading your workspace...</div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Shared Modal -->
+  <div class="modal-backdrop" id="appModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Preview</h3>
+        <button class="btn btn-ghost btn-sm" id="modalCloseBtn">✕ Close</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

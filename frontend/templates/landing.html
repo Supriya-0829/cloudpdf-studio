@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ app_name }} — Cloud-Based PDF Generation Platform</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+  <header class="site-nav">
+    <a class="brand" href="/">
+      <span class="brand-mark">CP</span>
+      <span>{{ app_name }}</span>
+    </a>
+    <nav class="site-nav-links">
+      <a href="#features">Features</a>
+      <a href="#architecture">Cloud Architecture</a>
+      <a href="#templates">Templates</a>
+      <a href="#pricing">Plans</a>
+    </nav>
+    <div class="site-nav-actions">
+      {% if is_signed_in %}
+        <a class="btn btn-primary btn-sm" href="/app">Open Dashboard →</a>
+      {% else %}
+        <a class="btn btn-ghost btn-sm" href="/login">Sign In</a>
+        <a class="btn btn-primary btn-sm" href="/register">Get Started Free</a>
+      {% endif %}
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-pill">☁️ Cloud-Native PDF Generation as a Service</div>
+    <h1>Generate Stunning PDFs in the Cloud with 10 Ready-Made Templates</h1>
+    <p>
+      A complete multi-dashboard platform with user authentication, live split-pane template editing,
+      asynchronous worker queues, cloud object storage with presigned URLs, and real-time analytics.
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-primary btn-lg" href="{{ '/app' if is_signed_in else '/register' }}">
+        {{ 'Go to My Dashboard' if is_signed_in else 'Launch Free Workspace' }}
+      </a>
+      <a class="btn btn-secondary btn-lg" href="/login">Sign In to Demo Account</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>10</strong><span>Built-In PDF Templates</span></div>
+      <div class="hero-stat"><strong>6</strong><span>Interactive Dashboards</span></div>
+      <div class="hero-stat"><strong>&lt; 25ms</strong><span>Avg Vector Render</span></div>
+      <div class="hero-stat"><strong>99.9%</strong><span>Queue Delivery Reliability</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="section-head">
+      <h2>Everything You Need in One Clean Platform</h2>
+      <p>Designed like a production SaaS application with clear frontend and backend separation.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🔐</div>
+        <h3>User Login &amp; API Keys</h3>
+        <p>Full sign-up and sign-in website with PBKDF2 password hashing, role-based access, and regenerable API keys.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Six Dedicated Dashboards</h3>
+        <p>Overview, Template Studio, Job Queue Monitor, Cloud Storage Vault, Analytics, and Admin Cloud Ops.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Sync &amp; Async Cloud Queue</h3>
+        <p>Generate PDFs instantly or dispatch background jobs to a multi-threaded worker pool with automatic retries.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">☁️</div>
+        <h3>Object Storage &amp; Signed URLs</h3>
+        <p>Every artifact gets a SHA-256 ETag and time-limited HMAC presigned download link — just like AWS S3.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="architecture">
+    <div class="section-head">
+      <h2>How the Cloud Pipeline Works</h2>
+      <p>Decoupled producer-consumer architecture ready to scale cleanly from laptop to Kubernetes.</p>
+    </div>
+    <div class="arch-flow">
+      <div class="arch-node">
+        <div class="arch-step">01 · Client UI</div>
+        <h4>Website &amp; Studio</h4>
+        <p>Authenticated dashboards with dynamic forms and live PDF preview.</p>
+      </div>
+      <div class="arch-node">
+        <div class="arch-step">02 · API Gateway</div>
+        <h4>Flask REST Backend</h4>
+        <p>Session + X-API-Key auth, token-bucket rate limiting, and validation.</p>
+      </div>
+      <div class="arch-node">
+        <div class="arch-step">03 · Job Queue</div>
+        <h4>Durable SQLite Queue</h4>
+        <p>Priority scheduling, idempotency keys, retry policy, and Dead-Letter Queue.</p>
+      </div>
+      <div class="arch-node">
+        <div class="arch-step">04 · Worker Pool</div>
+        <h4>PDF 1.4 Render Engine</h4>
+        <p>Background worker threads render vector text, tables, charts, barcodes, and images.</p>
+      </div>
+      <div class="arch-node">
+        <div class="arch-step">05 · Storage</div>
+        <h4>Object Vault</h4>
+        <p>Artifact persistence with SHA-256 checksums and signed download links.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="templates">
+    <div class="section-head">
+      <h2>10 Professionally Designed PDF Templates</h2>
+      <p>Every template has a tailored form editor, live preview, and crisp vector layout.</p>
+    </div>
+    <div class="template-showcase-grid">
+      {% for tpl in templates %}
+      <div class="tpl-mini-card">
+        <div class="tpl-accent-bar" style="background: {{ tpl.accent }};"></div>
+        <div class="tpl-mini-body">
+          <span class="badge badge-neutral">{{ tpl.category }}</span>
+          <h4>{{ tpl.name }}</h4>
+          <p>{{ tpl.description }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="section-head">
+      <h2>Simple Cloud Plans</h2>
+      <p>Included demo accounts let you explore both User and Admin workspaces instantly.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <span class="badge badge-neutral" style="width:fit-content;">Free</span>
+        <div class="price-val">$0 <span>/ month</span></div>
+        <ul class="price-list">
+          <li>✓ Access all 10 PDF templates</li>
+          <li>✓ 60 requests / minute quota</li>
+          <li>✓ 100 MB Cloud Storage Vault</li>
+          <li>✓ Overview, Queue &amp; Storage dashboards</li>
+        </ul>
+        <a class="btn btn-secondary" href="/register">Create Free Account</a>
+      </div>
+      <div class="price-card featured">
+        <span class="badge badge-info" style="width:fit-content;">Pro · Demo User</span>
+        <div class="price-val">$29 <span>/ month</span></div>
+        <ul class="price-list">
+          <li>✓ Everything in Free</li>
+          <li>✓ 120 requests / minute quota</li>
+          <li>✓ 500 MB Cloud Storage Vault</li>
+          <li>✓ Analytics CSV export &amp; REST API keys</li>
+        </ul>
+        <a class="btn btn-primary" href="/login">Try Demo User</a>
+      </div>
+      <div class="price-card">
+        <span class="badge badge-completed" style="width:fit-content;">Enterprise · Demo Admin</span>
+        <div class="price-val">$99 <span>/ month</span></div>
+        <ul class="price-list">
+          <li>✓ Dedicated multi-worker monitoring</li>
+          <li>✓ 300 requests / minute quota</li>
+          <li>✓ 2 GB Cloud Storage Vault</li>
+          <li>✓ Full Admin &amp; Multi-Tenant Controls</li>
+        </ul>
+        <a class="btn btn-secondary" href="/login">Try Admin Console</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <strong>{{ app_name }}</strong> — Cloud-Based PDF Generation System · Built with Python Flask, SQLite &amp; Pure-Python PDF Engine.
+  </footer>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — {{ app_name }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+  <div class="auth-page">
+    <aside class="auth-showcase">
+      <div>
+        <a class="brand" href="/" style="color:#fff;">
+          <span class="brand-mark">CP</span>
+          <span>{{ app_name }}</span>
+        </a>
+        <div style="margin-top:64px;">
+          <h1>Cloud Document Generation, Beautifully Organized.</h1>
+          <p>
+            Sign in to design documents from 10 rich templates, monitor async rendering workers,
+            browse presigned cloud storage, and inspect live analytics.
+          </p>
+        </div>
+        <div class="auth-highlights">
+          <div class="auth-highlight">
+            <strong>Live Split-Pane Template Studio</strong>
+            <span>Edit structured fields and preview real generated PDFs instantaneously.</span>
+          </div>
+          <div class="auth-highlight">
+            <strong>Role-Based Multi-Dashboard Console</strong>
+            <span>Dedicated Overview, Queue, Storage, Analytics, and Admin Cloud Ops dashboards.</span>
+          </div>
+          <div class="auth-highlight">
+            <strong>S3-Style Signed Downloads</strong>
+            <span>Every PDF is persisted with SHA-256 checksums and HMAC presigned links.</span>
+          </div>
+        </div>
+      </div>
+      <div style="font-size:0.8rem; color:#94a3b8;">← <a href="/" style="color:#e2e8f0; text-decoration:underline;">Back to Homepage</a></div>
+    </aside>
+
+    <main class="auth-form-side">
+      <div class="auth-card">
+        <div style="margin-bottom:18px;">
+          <h2 id="authTitle" style="font-size:1.4rem; font-weight:800; letter-spacing:-0.02em;">Welcome back</h2>
+          <p id="authSubtitle" style="font-size:0.85rem; color:var(--text-muted);">Sign in to your {{ app_name }} workspace.</p>
+        </div>
+
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab" id="tabLogin">Sign In</button>
+          <button type="button" class="auth-tab" id="tabRegister">Create Account</button>
+        </div>
+
+        <div id="authError" class="form-error" style="display:none;"></div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label class="form-label" for="loginEmail">Email Address</label>
+            <input class="form-input" id="loginEmail" type="email" placeholder="you@company.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">Password</label>
+            <input class="form-input" id="loginPassword" type="password" placeholder="Enter your password" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:4px;" id="loginSubmit">
+            Sign In to Workspace
+          </button>
+        </form>
+
+        <form id="registerForm" style="display:none;">
+          <div class="form-group">
+            <label class="form-label" for="regName">Full Name</label>
+            <input class="form-input" id="regName" type="text" placeholder="Jane Doe" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regEmail">Email Address</label>
+            <input class="form-input" id="regEmail" type="email" placeholder="jane@company.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regPassword">Password</label>
+            <input class="form-input" id="regPassword" type="password" placeholder="Minimum 6 characters" minlength="6" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:4px;" id="regSubmit">
+            Create Free Account
+          </button>
+        </form>
+
+        <div class="demo-box">
+          <div class="demo-box-title">Quick Demo Accounts (One-Click Fill)</div>
+          <div class="demo-grid">
+            <button type="button" class="demo-btn" data-email="supriya@cloudpdf.io" data-pass="demo123">
+              <strong>Standard User</strong>
+              <span>supriya@cloudpdf.io</span>
+            </button>
+            <button type="button" class="demo-btn" data-email="admin@cloudpdf.io" data-pass="admin123">
+              <strong>Administrator</strong>
+              <span>admin@cloudpdf.io</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const initialMode = "{{ initial_mode | default('login') }}";
+    const tabLogin = document.getElementById("tabLogin");
+    const tabRegister = document.getElementById("tabRegister");
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+    const authError = document.getElementById("authError");
+    const authTitle = document.getElementById("authTitle");
+    const authSubtitle = document.getElementById("authSubtitle");
+
+    function setMode(mode) {
+      authError.style.display = "none";
+      const isReg = mode === "register";
+      tabLogin.classList.toggle("active", !isReg);
+      tabRegister.classList.toggle("active", isReg);
+      loginForm.style.display = isReg ? "none" : "block";
+      registerForm.style.display = isReg ? "block" : "none";
+      authTitle.textContent = isReg ? "Create your account" : "Welcome back";
+      authSubtitle.textContent = isReg
+        ? "Get instant access to all 10 templates and cloud dashboards."
+        : "Sign in to your {{ app_name }} workspace.";
+    }
+    setMode(initialMode);
+    tabLogin.addEventListener("click", () => setMode("login"));
+    tabRegister.addEventListener("click", () => setMode("register"));
+
+    function showErr(msg) {
+      authError.textContent = msg;
+      authError.style.display = "block";
+    }
+
+    async function postAuth(url, payload, btn) {
+      authError.style.display = "none";
+      btn.disabled = true;
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showErr(data.error || "Authentication failed.");
+          btn.disabled = false;
+          return;
+        }
+        window.location.href = "/app";
+      } catch (err) {
+        showErr("Network error. Please make sure the server is running.");
+        btn.disabled = false;
+      }
+    }
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      postAuth(
+        "/api/auth/login",
+        {
+          email: document.getElementById("loginEmail").value.trim(),
+          password: document.getElementById("loginPassword").value,
+        },
+        document.getElementById("loginSubmit")
+      );
+    });
+
+    registerForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      postAuth(
+        "/api/auth/register",
+        {
+          name: document.getElementById("regName").value.trim(),
+          email: document.getElementById("regEmail").value.trim(),
+          password: document.getElementById("regPassword").value,
+        },
+        document.getElementById("regSubmit")
+      );
+    });
+
+    document.querySelectorAll(".demo-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setMode("login");
+        document.getElementById("loginEmail").value = btn.dataset.email;
+        document.getElementById("loginPassword").value = btn.dataset.pass;
+        loginForm.requestSubmit();
+      });
+    });
+  </script>
+</body>
+</html>
